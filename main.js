@@ -287,6 +287,8 @@ if (code) {
 } else {
   document.getElementById('keep').remove();
 }
+// Pasting a different link into an open tab only changes the part after #, so reload to use it
+addEventListener('hashchange', () => location.reload());
 const spaced = number => number.match(/.{4}/g).join(' ');
 const skald = code?.[3] ? { number: spaced(code[3]), pin: code[4] } : null;
 const shave = code?.[5] ? { number: spaced(code[5]), scan: `https://app.squareup.com/gift/balance/${code[6]}` } : null;

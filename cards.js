@@ -117,6 +117,9 @@ async function coffeeCard() {
     words(g, `PIN ${skald.pin}`, 64, 1230, `48px ${DISPLAY}`);
     words(g, 'Show this at the counter.', 64, 1300, `32px ${DISPLAY}`);
     scanCode(g, skald.number.replaceAll(' ', ''), 766, 1036, 270);
+  } else {
+    words(g, 'The card number is missing.', 64, 1190, `36px ${DISPLAY}`);
+    words(g, 'Open the newest link from Steven.', 64, 1240, `36px ${DISPLAY}`);
   }
   return c;
 }

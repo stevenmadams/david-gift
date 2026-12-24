@@ -11,8 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="main.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="main.js?v=3" defer></script>
+<script src="qrcode.js" defer></script>
+<script src="cards.js?v=3" defer></script>
 </head>
 <body>
 <main>
@@ -144,6 +146,22 @@
         <p class="caption on">Hope you enjoy your gift!</p>
         <p class="from">from Steven</p>
         <button type="button" id="rewrap">Wrap it back up</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Something to keep. Only shown when the page is opened with David's own link. -->
+  <section class="scene" id="keep" style="--screens: 2.4" data-paper="green" data-tear="none">
+    <div class="stage">
+      <canvas class="paper" aria-hidden="true"></canvas>
+      <div class="keepsake">
+        <h2 class="caption on">Take these with you.</h2>
+        <div class="fan">
+          <img id="card-1" alt="Head shave gift card, with a code to scan" hidden>
+          <img id="card-2" alt="SKALD Coffee gift card" hidden>
+        </div>
+        <button type="button" id="save" disabled>Save both to your phone</button>
+        <p id="savenote" role="status"></p>
       </div>
     </div>
   </section>

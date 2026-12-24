@@ -270,6 +270,22 @@ class Sheet {
   }
 }
 
+/* ---------- The gift card link ---------- */
+
+// David's link looks like  .../#CARD/view/CODE . Browsers never send the part
+// after # to the server, and it isn't in this code, so only he has it.
+const code = /^#([A-Z0-9]+)\/view\/([A-Za-z0-9_-]+)$/.exec(location.hash);
+if (code) {
+  const link = document.getElementById('giftcard');
+  link.href = `https://app.squareup.com/gift/${code[1]}/view/${code[2]}`;
+  link.hidden = false;
+  document.getElementById('nolink').hidden = true;
+  // the way back to the start belongs on the last page
+  document.querySelector('.keepsake').append(document.getElementById('rewrap'));
+} else {
+  document.getElementById('keep').remove();
+}
+
 /* ---------- Scrolling ---------- */
 
 const scenes = [...document.querySelectorAll('.scene')].map(el => ({
@@ -346,15 +362,3 @@ addEventListener('resize', () => {
 document.getElementById('rewrap').addEventListener('click', () => {
   scrollTo({ top: 0, behavior: 'instant' });
 });
-
-/* ---------- The gift card link ---------- */
-
-// David's link looks like  .../#CARD/view/CODE . Browsers never send the part
-// after # to the server, and it isn't in this code, so only he has it.
-const code = /^#([A-Z0-9]+)\/view\/([A-Za-z0-9_-]+)$/.exec(location.hash);
-if (code) {
-  const link = document.getElementById('giftcard');
-  link.href = `https://app.squareup.com/gift/${code[1]}/view/${code[2]}`;
-  link.hidden = false;
-  document.getElementById('nolink').hidden = true;
-}

@@ -54,7 +54,7 @@ img.loading { clip-path: inset(100%); }
   transform: translateX(-50%) rotate(-2.2deg);
 }
 .caption:nth-of-type(even) { transform: translateX(-50%) rotate(1.6deg); }
-.caption.right { left: auto; right: 5vw; bottom: auto; top: 14svh; max-width: min(74vw, 9em); transform: rotate(2deg); }
+.caption.right { left: auto; right: 5vw; bottom: auto; top: 14svh; max-width: min(80vw, 10em); font-size: clamp(1.4rem, 4vw, 3.2rem); transform: rotate(2deg); }
 .caption.middle { bottom: auto; top: 44svh; }
 .caption.on { opacity: 1; visibility: visible; }
 
@@ -83,7 +83,8 @@ img.loading { clip-path: inset(100%); }
 .words { visibility: hidden; }
 .words.on { visibility: visible; }
 .words h2 { font: 400 clamp(1.9rem, 4.3vw, 4.4rem)/1.1 var(--display); text-wrap: balance; }
-.words p { font: 400 clamp(2.2rem, 3.2vw, 3.2rem)/1.1 var(--hand); margin-top: 1.2rem; }
+.words .thanks { margin-top: .7em; font: 400 clamp(1.25rem, 2.3vw, 2.4rem)/1.2 var(--display); text-wrap: balance; }
+.words p:not(.thanks) { font: 400 clamp(2.2rem, 3.2vw, 3.2rem)/1.1 var(--hand); margin-top: 1.2rem; }
 .smile { align-self: end; justify-self: end; width: 100%; height: min(84svh, 52vw); object-fit: contain; object-position: 50% 100%; }
 
 /* Treat yo self clips, stuck on like photos around the caption */

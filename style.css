@@ -181,16 +181,6 @@ img.loading { clip-path: inset(100%); }
 @keyframes show { from { opacity: 0; } }
 @keyframes steam { 0% { opacity: 0; transform: translateY(14px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-26px); } }
 
-.card {
-  position: absolute; z-index: 3; left: 6vw; top: 26svh;
-  width: min(86vw, 27rem); aspect-ratio: 1.586;
-  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
-  padding: 1.6rem; border-radius: 1rem;
-  background: var(--red); color: #fff;
-  rotate: -3deg; box-shadow: 0 14px 34px rgb(0 0 0 / .55);
-}
-.card h2 { font: 400 clamp(1.9rem, 8vw, 2.7rem)/1.05 var(--display); }
-.card p { font: 400 1.7rem/1.05 var(--hand); }
 .stage button {
   padding: .8em 1.2em; border: 0; border-radius: 0; cursor: pointer;
   background: #fff; color: #000; font: 400 1.05rem/1.2 var(--display); text-decoration: none;
@@ -200,10 +190,6 @@ img.loading { clip-path: inset(100%); }
 .stage button:active { background: var(--green); color: #fff; }
 .stage button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
-/* low on the wall, clear of the SKALD sign */
-.card.coffee-card { background: var(--green); gap: .7rem; aspect-ratio: auto; top: auto; bottom: calc(var(--full) - 100svh + 7svh); }
-.coffee-card h2 { font-size: clamp(1.6rem, 7.6vw, 2.7rem); white-space: nowrap; }
-.card .number { font: 400 clamp(.9rem, 4.9vw, 1.55rem)/1.1 var(--display); white-space: nowrap; }
 
 .signoff {
   position: absolute; z-index: 3; left: 6vw; top: 24svh; width: min(88vw, 34rem);
@@ -239,7 +225,6 @@ img.loading { clip-path: inset(100%); }
   .clip-3 { left: 3vw; width: min(80vw, 42svh); bottom: calc(var(--full) - 100svh + 22svh); }
   .clip-4 { right: 4vw; width: min(62vw, 34svh); bottom: calc(var(--full) - 100svh + 3svh); }
   .smile { height: 100%; min-height: 0; max-height: 52svh; }
-  .card { aspect-ratio: 2.1; padding: 1.3rem 1.5rem; left: 7vw; top: auto; bottom: calc(var(--full) - 100svh + 6svh); }
   /* as big as fits between the torn edge and the card */
   .fresh { height: min(196vw, 131svh - 68vw); }
   .signoff { top: 13svh; }

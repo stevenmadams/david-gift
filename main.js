@@ -289,12 +289,6 @@ addEventListener('hashchange', () => location.reload());
 const spaced = number => number.match(/.{4}/g).join(' ');
 const skald = code?.[3] ? { number: spaced(code[3]), pin: code[4] } : null;
 const shave = code?.[5] ? { number: spaced(code[5]), scan: `https://app.squareup.com/gift/balance/${code[6]}` } : null;
-if (skald) {
-  document.getElementById('skaldnumber').textContent = skald.number;
-  document.getElementById('skaldpin').textContent = `PIN ${skald.pin}`;
-} else {
-  document.getElementById('skaldcard').remove();
-}
 
 // Never show half a photo: each one stays hidden until it has fully arrived
 for (const img of document.querySelectorAll('img[src]')) {

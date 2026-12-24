@@ -1,0 +1,197 @@
+:root {
+  --ink: #000;
+  --scrap: #f3f3f1;
+  --green: #14532f;
+  --red: #c4161c;
+  --display: "Dela Gothic One", "Arial Black", sans-serif;
+  --hand: "Reenie Beanie", "Bradley Hand", cursive;
+  /* the largest the phone viewport can be, so the page never jumps when the toolbar hides */
+  --full: 100vh;
+}
+@supports (height: 100lvh) { :root { --full: 100lvh; } }
+
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--ink); color: var(--ink); -webkit-text-size-adjust: 100%; }
+
+/* --screens: how many screens of scrolling a scene lasts. Raise it to slow a scene down. */
+.scene { position: relative; height: calc(var(--full) * var(--screens, 4)); }
+.stage { position: sticky; top: 0; height: var(--full); overflow: hidden; background: var(--ink); }
+
+.paper { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Photos */
+.photo {
+  position: absolute; inset: 0; margin: auto;
+  height: 100%; width: min(100%, calc(var(--full) * .5631));
+  object-fit: cover;
+}
+.photo.wide { width: 100%; object-position: 42% 34%; }
+.pop { opacity: 0; transition: opacity .35s; }
+.pop.on { opacity: 1; }
+.frames .photo { visibility: hidden; }
+.frames .photo.on, .frames .photo:first-child { visibility: visible; }
+
+.peek {
+  position: absolute; left: 0; bottom: 0;
+  height: min(94%, 185vw); width: auto;
+  transform: translateX(var(--lean, 0%)) rotate(var(--tilt, 0deg));
+  transform-origin: 0 100%;
+  filter: drop-shadow(0 6px 18px rgb(0 0 0 / .6));
+}
+
+/* Torn strips of the white side of the paper */
+.caption {
+  position: absolute; z-index: 2;
+  left: 50%; bottom: calc(var(--full) - 100svh + 9svh);
+  width: max-content; max-width: min(92vw, 17em);
+  padding: .5em 1em .6em;
+  background: var(--scrap);
+  font: 400 clamp(1.55rem, 4.6vw, 3.6rem)/1.12 var(--display);
+  text-align: center; text-wrap: balance;
+  clip-path: polygon(0 9%, 5% 3%, 11% 8%, 19% 2%, 28% 6%, 37% 1%, 48% 6%, 57% 2%, 66% 7%, 76% 1%, 85% 6%, 93% 2%, 100% 8%, 98.6% 26%, 99.6% 44%, 98.2% 63%, 99.5% 80%, 98.4% 95%, 91% 99%, 82% 94%, 73% 100%, 62% 95%, 51% 99%, 41% 94%, 30% 100%, 21% 95%, 12% 99%, 4% 94%, .4% 97%, 1.6% 78%, .3% 60%, 1.5% 41%, .5% 24%);
+  opacity: 0; visibility: hidden;
+  transform: translateX(-50%) rotate(-2.2deg);
+}
+.caption:nth-of-type(even) { transform: translateX(-50%) rotate(1.6deg); }
+.caption.right { left: auto; right: 5vw; bottom: auto; top: 14svh; max-width: min(74vw, 9em); transform: rotate(2deg); }
+.caption.middle { bottom: auto; top: 44svh; }
+.caption.on { opacity: 1; visibility: visible; }
+
+/* white strips would vanish against the candy stripes */
+[data-paper="stripe"] .caption { background: var(--green); color: #fff; }
+
+/* Gift tag */
+.tag {
+  position: absolute; z-index: 3; left: 50%; top: 50svh;
+  width: min(80vw, 25rem); padding: 3.6rem 2rem 1.6rem;
+  background: radial-gradient(circle at 50% 1.9rem, transparent .55rem, var(--scrap) .6rem);
+  clip-path: polygon(16% 0, 84% 0, 100% 17%, 100% 100%, 0 100%, 0 17%);
+  text-align: center;
+  transform: translate(-50%, calc(-50% + var(--drop, 0) * 1.1 * var(--full))) rotate(calc(-4deg + var(--drop, 0) * 38deg));
+}
+.tag h1 { font: 400 clamp(2.1rem, 9vw, 3.1rem)/1.1 var(--display); }
+.tag p { font: 400 2.3rem/1.1 var(--hand); margin-top: .5rem; }
+.tag .hint { margin-top: 1.1rem; padding-top: .7rem; border-top: 2px dashed #000; }
+
+/* The message */
+.note {
+  position: absolute; inset: 0; background: var(--scrap);
+  display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+  padding: 0 5vw 0 10vw;
+}
+.words { visibility: hidden; }
+.words.on { visibility: visible; }
+.words h2 { font: 400 clamp(1.9rem, 4.3vw, 4.4rem)/1.1 var(--display); text-wrap: balance; }
+.words p { font: 400 clamp(2.2rem, 3.2vw, 3.2rem)/1.1 var(--hand); margin-top: 1.2rem; }
+.smile { align-self: end; justify-self: end; width: 100%; height: min(84svh, 52vw); object-fit: contain; object-position: 50% 100%; }
+
+/* Treat yo self clips, stuck on like photos around the caption */
+.clip { position: absolute; z-index: 1; padding: .5rem; background: var(--scrap); box-shadow: 0 6px 18px rgb(0 0 0 / .45); }
+.clip img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.1); }
+.clip-1 { left: 6vw; top: 7svh; width: min(27vw, 58svh); rotate: -4deg; }
+.clip-2 { right: 8vw; top: 5svh; width: min(24vw, 46svh); rotate: 3deg; }
+.clip-3 { left: 4vw; bottom: calc(var(--full) - 100svh + 7svh); width: min(34vw, 72svh); rotate: 2.5deg; }
+.clip-4 { right: 6vw; bottom: calc(var(--full) - 100svh + 5svh); width: min(30vw, 56svh); rotate: -3deg; }
+
+/* The gifts */
+.appear { visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s; }
+.appear.on { visibility: visible; opacity: 1; }
+.photo.barber { object-position: 45% 70%; }
+.keep { white-space: nowrap; }
+.photo.skald { object-position: 33% 40%; }
+.photo.cup { object-position: 64% 100%; }
+.fresh {
+  /* sits under the paper, starting just below the top torn edge so the whole head shows */
+  position: absolute; right: -14px; top: 14%;
+  height: 90%; aspect-ratio: 746 / 1520;
+}
+.fresh img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 18px rgb(0 0 0 / .6)); }
+.fresh > svg:not(.star) { position: absolute; }
+.star {
+  position: absolute; aspect-ratio: 1; overflow: visible;
+  translate: -50% -50%;
+  fill: #ffd84a; stroke: #000; stroke-width: 5; stroke-linejoin: round; paint-order: stroke;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star { scale: 0; }
+  .fresh.on .star { animation: twinkle 1.9s var(--wait) ease-in-out infinite; }
+}
+@keyframes twinkle {
+  0%, 70%, 100% { scale: 0; rotate: -35deg; }
+  30% { scale: 1; rotate: 0deg; }
+  42% { scale: .8; rotate: 8deg; }
+}
+.caption.long-text { font-size: clamp(1.4rem, 3.8vw, 3rem); max-width: min(88vw, 19em); top: 34svh; }
+
+/* David and the coffee pot */
+.coffee-line.caption { left: auto; right: 5vw; top: 12svh; max-width: min(46vw, 13em); transform: rotate(1.6deg); }
+.sip { position: absolute; z-index: 1; left: 0; bottom: 0; height: min(90%, 62vw); aspect-ratio: 622 / 834; }
+.sip img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 18px rgb(0 0 0 / .5)); }
+.sip svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sip path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sip .shape { stroke: var(--scrap); stroke-width: 16; }
+.sip .handle { stroke: var(--red); stroke-width: 11; }
+.sip .handle.back { stroke: var(--scrap); stroke-width: 27; }
+.sip .fill { fill: var(--red); }
+.sip .rim { stroke: #000; stroke-width: 5; }
+.sip .shine { stroke: #fff; stroke-width: 7; opacity: .75; }
+.sip .stream path { stroke-linecap: butt; }
+.sip .edge { stroke: var(--scrap); stroke-width: 19; }
+.sip .coffee { stroke: #5b2c12; stroke-width: 12; }
+.sip .glint { stroke: #b8794a; stroke-width: 3; stroke-dasharray: 9 11; }
+.sip .steam path { stroke: #fff; stroke-width: 5; opacity: .6; }
+.sip .tilt { transform: rotate(-32deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .sip.on .tilt { animation: tip 1.3s .3s cubic-bezier(.3, 0, .2, 1) backwards; }
+  .sip.on .edge, .sip.on .coffee { stroke-dasharray: 100 100; animation: pour .45s 1.4s ease-in backwards; }
+  .sip.on .glint { animation: glint .4s linear infinite, show .2s 1.8s backwards; }
+  .sip.on .steam path { animation: steam 2.2s 2.2s ease-out infinite backwards; }
+  .sip.on .steam path + path { animation-delay: 3.2s; }
+}
+@keyframes tip { 0% { transform: translate(260px, -40px) rotate(12deg); } 55% { transform: translate(0, 0) rotate(8deg); } }
+@keyframes pour { from { stroke-dashoffset: 100; } }
+@keyframes glint { to { stroke-dashoffset: -20; } }
+@keyframes show { from { opacity: 0; } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(14px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-26px); } }
+
+.card {
+  position: absolute; z-index: 3; left: 6vw; top: 26svh;
+  width: min(86vw, 27rem); aspect-ratio: 1.586;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  padding: 1.6rem; border-radius: 1rem;
+  background: var(--red); color: #fff;
+  rotate: -3deg; box-shadow: 0 14px 34px rgb(0 0 0 / .55);
+}
+.card h2 { font: 400 clamp(1.9rem, 8vw, 2.7rem)/1.05 var(--display); }
+.card p { font: 400 1.7rem/1.05 var(--hand); }
+.card a, .signoff button {
+  padding: .8em 1.2em; border: 0; border-radius: 0; cursor: pointer;
+  background: #fff; color: #000; font: 400 1.05rem/1.2 var(--display); text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.card a[hidden] { display: none; }
+.card a:hover, .signoff button:hover { background: #000; color: #fff; }
+.card a:active, .signoff button:active { background: var(--green); color: #fff; }
+.card a:focus-visible, .signoff button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.signoff {
+  position: absolute; z-index: 3; left: 6vw; top: 24svh; width: min(88vw, 34rem);
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 1rem;
+}
+.signoff .caption { position: static; transform: rotate(-2deg); width: auto; max-width: 100%; }
+.signoff .from { padding: .1em .6em; background: #000; color: #fff; font: 400 2.8rem/1.15 var(--hand); }
+
+@media (max-width: 760px) {
+  .note { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: 11svh 2.6rem 0; }
+  .clip-1 { left: 4vw; top: 3svh; width: min(62vw, 33svh); }
+  .clip-2 { right: 4vw; top: 21svh; width: min(54vw, 28svh); }
+  .clip-3 { left: 3vw; width: min(80vw, 42svh); bottom: calc(var(--full) - 100svh + 22svh); }
+  .clip-4 { right: 4vw; width: min(62vw, 34svh); bottom: calc(var(--full) - 100svh + 3svh); }
+  .smile { height: 100%; min-height: 0; max-height: 52svh; }
+  .card { aspect-ratio: 2.1; padding: 1.3rem 1.5rem; left: 7vw; top: auto; bottom: calc(var(--full) - 100svh + 6svh); }
+  /* as big as fits between the torn edge and the card */
+  .fresh { height: min(196vw, 131svh - 68vw); }
+  .signoff { top: 13svh; }
+  .coffee-line.caption { right: 6vw; top: 8svh; max-width: 88vw; }
+  .sip { height: min(134vw, 64svh); }
+}

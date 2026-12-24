@@ -278,10 +278,7 @@ class Sheet {
 // after # to the server, and it isn't in this code, so only he has it.
 const code = /^#([A-Z0-9]+)\/view\/([A-Za-z0-9_-]+)(?:\/(\d{16})\/(\d{4,8})(?:\/(\d{16})\/([0-9a-f]{32}))?)?$/.exec(location.hash);
 if (code) {
-  const link = document.getElementById('giftcard');
-  link.href = `https://app.squareup.com/gift/${code[1]}/view/${code[2]}`;
-  link.hidden = false;
-  document.getElementById('nolink').hidden = true;
+  document.getElementById('nolink').remove();
   // the way back to the start belongs on the last page
   document.querySelector('.keepsake').append(document.getElementById('rewrap'));
 } else {
@@ -297,6 +294,15 @@ if (skald) {
   document.getElementById('skaldpin').textContent = `PIN ${skald.pin}`;
 } else {
   document.getElementById('skaldcard').remove();
+}
+
+// Never show half a photo: each one stays hidden until it has fully arrived
+for (const img of document.querySelectorAll('img[src]')) {
+  if (img.complete) continue;
+  img.classList.add('loading');
+  const show = () => img.classList.remove('loading');
+  img.addEventListener('load', show);
+  img.addEventListener('error', show);
 }
 
 /* ---------- Scrolling ---------- */

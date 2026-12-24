@@ -20,6 +20,7 @@ body { background: var(--ink); color: var(--ink); -webkit-text-size-adjust: 100%
 .paper { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* Photos */
+img.loading { clip-path: inset(100%); }
 .photo {
   position: absolute; inset: 0; margin: auto;
   height: 100%; width: min(100%, calc(var(--full) * .5631));
@@ -189,15 +190,14 @@ body { background: var(--ink); color: var(--ink); -webkit-text-size-adjust: 100%
 }
 .card h2 { font: 400 clamp(1.9rem, 8vw, 2.7rem)/1.05 var(--display); }
 .card p { font: 400 1.7rem/1.05 var(--hand); }
-.card a, .stage button {
+.stage button {
   padding: .8em 1.2em; border: 0; border-radius: 0; cursor: pointer;
   background: #fff; color: #000; font: 400 1.05rem/1.2 var(--display); text-decoration: none;
   transition: background-color .15s, color .15s;
 }
-.card a[hidden] { display: none; }
-.card a:hover, .stage button:hover { background: #000; color: #fff; }
-.card a:active, .stage button:active { background: var(--green); color: #fff; }
-.card a:focus-visible, .stage button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.stage button:hover { background: #000; color: #fff; }
+.stage button:active { background: var(--green); color: #fff; }
+.stage button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
 /* low on the wall, clear of the SKALD sign */
 .card.coffee-card { background: var(--green); gap: .7rem; aspect-ratio: auto; top: auto; bottom: calc(var(--full) - 100svh + 7svh); }
@@ -209,6 +209,7 @@ body { background: var(--ink); color: var(--ink); -webkit-text-size-adjust: 100%
   display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 1rem;
 }
 .signoff .caption { position: static; transform: rotate(-2deg); width: auto; max-width: 100%; }
+.signoff .from#nolink { font-size: 1.8rem; }
 .signoff .from { padding: .1em .6em; background: #000; color: #fff; font: 400 2.8rem/1.15 var(--hand); }
 
 /* Cards to keep */

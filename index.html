@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
-<script src="main.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="main.js?v=8" defer></script>
 <script src="qrcode.js" defer></script>
-<script src="cards.js?v=7" defer></script>
+<script src="cards.js?v=8" defer></script>
 </head>
 <body>
 <main>
@@ -22,9 +22,9 @@
   <!-- 1. The present -->
   <section class="scene" style="--screens: 4.4" data-paper="red" data-tear="across" data-hold="0.12" data-rip="0.5">
     <div class="stage">
-      <img class="photo wide" src="photos/hood.jpg" width="1626" height="2040" alt="David in a hooded jacket, holding a coffee and glancing sideways in front of a carved tiki">
+      <img class="photo wide" src="photos/hood.webp" width="1626" height="2040" alt="David in a hooded jacket, holding a coffee and glancing sideways in front of a carved tiki">
       <canvas class="paper" aria-hidden="true"></canvas>
-      <img class="photo wide pop" src="photos/hood-cutout.png" width="1626" height="2040" alt="">
+      <img class="photo wide pop" src="photos/hood-cutout.webp" width="1626" height="2040" alt="">
       <div class="tag">
         <h1>To: David</h1>
         <p>From: Steven</p>
@@ -38,7 +38,7 @@
   <section class="scene" style="--screens: 4" data-paper="green" data-tear="none">
     <div class="stage">
       <canvas class="paper" aria-hidden="true"></canvas>
-      <img class="peek" src="photos/cable-cutout.png" width="616" height="1425" alt="David leaning in from the side, giving the camera a wide side-eye">
+      <img class="peek" src="photos/cable-cutout.webp" width="616" height="1425" alt="David leaning in from the side, giving the camera a wide side-eye">
       <p class="caption right" data-from="0.38">More natural than that.</p>
     </div>
   </section>
@@ -47,12 +47,12 @@
   <section class="scene" style="--screens: 6" data-paper="stripe" data-tear="down" data-rip="0.24">
     <div class="stage">
       <div class="frames">
-        <img class="photo" src="photos/lettuce-1.jpg" width="973" height="1728" alt="David looking away, holding a piece of lettuce">
-        <img class="photo" src="photos/lettuce-2.jpg" width="973" height="1728" alt="David holding up the lettuce with his eyes closed">
-        <img class="photo" src="photos/lettuce-3.jpg" width="973" height="1728" alt="David staring straight into the camera">
-        <img class="photo" src="photos/lettuce-4.jpg" width="973" height="1728" alt="David with his mouth wide open">
-        <img class="photo" src="photos/lettuce-5.jpg" width="973" height="1728" alt="David biting the lettuce">
-        <img class="photo" src="photos/lettuce-6.jpg" width="973" height="1728" alt="David still biting the lettuce, still staring">
+        <img class="photo" src="photos/lettuce-1.webp" width="973" height="1728" alt="David looking away, holding a piece of lettuce">
+        <img class="photo" src="photos/lettuce-2.webp" width="973" height="1728" alt="David holding up the lettuce with his eyes closed">
+        <img class="photo" src="photos/lettuce-3.webp" width="973" height="1728" alt="David staring straight into the camera">
+        <img class="photo" src="photos/lettuce-4.webp" width="973" height="1728" alt="David with his mouth wide open">
+        <img class="photo" src="photos/lettuce-5.webp" width="973" height="1728" alt="David biting the lettuce">
+        <img class="photo" src="photos/lettuce-6.webp" width="973" height="1728" alt="David still biting the lettuce, still staring">
       </div>
       <canvas class="paper" aria-hidden="true"></canvas>
     </div>
@@ -66,7 +66,7 @@
           <h2>David, thankful to have you as a brother in law.</h2>
           <p>I hope you enjoy this gift!</p>
         </div>
-        <img class="smile" src="photos/smile-cutout.png" width="980" height="1172" alt="David grinning in a baseball cap">
+        <img class="smile" src="photos/smile-cutout.webp" width="980" height="1172" alt="David grinning in a baseball cap">
       </div>
       <canvas class="paper" aria-hidden="true"></canvas>
     </div>
@@ -75,9 +75,9 @@
   <!-- 5. Gift one: the head shave -->
   <section class="scene" style="--screens: 9.5" data-paper="green" data-tear="across" data-hold="0.3" data-rip="0.48">
     <div class="stage">
-      <img class="photo wide barber" src="photos/barber.jpg" width="1582" height="1915" alt="A barber shop with a black and gold chair under hexagon lights, the barber sweeping up behind it">
+      <img class="photo wide barber" src="photos/barber.webp" width="1582" height="1915" alt="A barber shop with a black and gold chair under hexagon lights, the barber sweeping up behind it">
       <div class="appear fresh" data-from="0.72">
-        <img src="photos/beach-cutout.png" width="746" height="1520" alt="David with a freshly shaved head, laughing">
+        <img src="photos/beach-cutout.webp" width="746" height="1520" alt="David with a freshly shaved head, laughing">
         <!-- sparkles: left and top place each star on the head -->
         <svg width="0" height="0" aria-hidden="true"><path id="star" d="M0-46Q5-7 46 0Q5 7 0 46Q-5 7-46 0Q-5-7 0-46Z"/></svg>
         <svg aria-hidden="true" class="star" viewBox="-50 -50 100 100" style="left: 44%; top: 10%; width: 20%; --wait: 0s"><use href="#star"/></svg>
@@ -89,28 +89,22 @@
         <svg aria-hidden="true" class="star" viewBox="-50 -50 100 100" style="left: 55%; top: 1%; width: 9%; --wait: 1.45s"><use href="#star"/></svg>
       </div>
       <canvas class="paper" aria-hidden="true"></canvas>
-      <div class="appear clip clip-1" data-from="0.03" data-to="0.31"><picture><source media="(prefers-reduced-motion: reduce)" srcset="photos/treat-1-still.png"><img src="photos/treat-1.gif" width="220" height="123" alt="TV clip: Treat yo self"></picture></div>
-      <div class="appear clip clip-2" data-from="0.07" data-to="0.31"><picture><source media="(prefers-reduced-motion: reduce)" srcset="photos/treat-2-still.png"><img src="photos/treat-2.webp" width="244" height="182" alt="TV clip: Treat yo self"></picture></div>
-      <div class="appear clip clip-3" data-from="0.11" data-to="0.31"><picture><source media="(prefers-reduced-motion: reduce)" srcset="photos/treat-3-still.png"><img src="photos/treat-3.gif" width="500" height="220" alt="TV clip: Treat yo self"></picture></div>
-      <div class="appear clip clip-4" data-from="0.15" data-to="0.31"><picture><source media="(prefers-reduced-motion: reduce)" srcset="photos/treat-4-still.png"><img src="photos/treat-4.webp" width="600" height="337" alt="TV clip: Treat yo self"></picture></div>
+      <div class="appear clip clip-1" data-from="0.03" data-to="0.31"><picture><source media="(prefers-reduced-motion: reduce)" srcset="photos/treat-1-still.png"><img fetchpriority="low" src="photos/treat-1.gif" width="220" height="123" alt="TV clip: Treat yo self"></picture></div>
+      <div class="appear clip clip-2" data-from="0.07" data-to="0.31"><picture><source media="(prefers-reduced-motion: reduce)" srcset="photos/treat-2-still.png"><img fetchpriority="low" src="photos/treat-2.webp" width="244" height="182" alt="TV clip: Treat yo self"></picture></div>
+      <div class="appear clip clip-3" data-from="0.11" data-to="0.31"><picture><source media="(prefers-reduced-motion: reduce)" srcset="photos/treat-3-still.png"><img fetchpriority="low" src="photos/treat-3.gif" width="500" height="220" alt="TV clip: Treat yo self"></picture></div>
+      <div class="appear clip clip-4" data-from="0.15" data-to="0.31"><picture><source media="(prefers-reduced-motion: reduce)" srcset="photos/treat-4-still.png"><img fetchpriority="low" src="photos/treat-4.webp" width="600" height="337" alt="TV clip: Treat yo self"></picture></div>
       <p class="caption middle" data-from="0" data-to="0.31">Time to <span class="keep">treat-yo-self</span> 2027.</p>
       <p class="caption" data-from="0.44" data-to="0.72">First up is a head shave!</p>
-      <div class="appear card" data-from="0.72">
-        <h2>Head shave</h2>
-        <!-- The real link is never stored here. It comes from the part after # in David's own link. -->
-        <a id="giftcard" target="_blank" rel="noopener noreferrer" hidden>Open your gift card</a>
-        <p id="nolink">To open the gift card, use the full link Steven sent you.</p>
-      </div>
     </div>
   </section>
 
   <!-- 6. Gift two: SKALD -->
   <section class="scene" style="--screens: 8.4" data-paper="stripe" data-tear="down" data-fill data-hold="0.42" data-rip="0.66">
     <div class="stage">
-      <img class="photo wide skald" src="photos/skald.jpg" width="2000" height="1186" alt="The front of SKALD Coffee, with its sign lit above the door">
+      <img class="photo wide skald" src="photos/skald.webp" width="2000" height="1186" alt="The front of SKALD Coffee, with its sign lit above the door">
       <canvas class="paper" aria-hidden="true"></canvas>
       <div class="appear sip" data-from="0.04" data-to="0.43">
-        <img src="photos/sip-cutout.png" width="995" height="1334" alt="David wearing googly eyes, savouring a small cup of coffee">
+        <img src="photos/sip-cutout.webp" width="995" height="1334" alt="David wearing googly eyes, savouring a small cup of coffee">
         <!-- drawn in the photo's own coordinates, so the coffee always lands in the cup -->
         <svg viewBox="0 0 622 834" aria-hidden="true">
           <!-- googly eyes: move them with translate(across down) -->
@@ -146,12 +140,13 @@
   <!-- 7. Sign-off -->
   <section class="scene" style="--screens: 4" data-paper="red" data-tear="across" data-hold="0.05" data-rip="0.5">
     <div class="stage">
-      <img class="photo wide cup" src="photos/cup.jpg" width="2000" height="1063" alt="A SKALD Coffee cup on a long wooden bar">
+      <img class="photo wide cup" src="photos/cup.webp" width="2000" height="1063" alt="A SKALD Coffee cup on a long wooden bar">
       <canvas class="paper" aria-hidden="true"></canvas>
-      <img class="photo wide cup pop" src="photos/cup-cutout.png" width="2000" height="1063" alt="">
+      <img class="photo wide cup pop" src="photos/cup-cutout.webp" width="2000" height="1063" alt="">
       <div class="appear signoff" data-from="0.42">
         <p class="caption on">Hope you enjoy your gift!</p>
         <p class="from">from Steven</p>
+        <p class="from" id="nolink">To get the gift cards, use the full link Steven sent you.</p>
         <button type="button" id="rewrap">Wrap it back up</button>
       </div>
     </div>

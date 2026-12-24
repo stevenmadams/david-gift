@@ -64,7 +64,7 @@ function scanCode(g, text, x, y, size) {
 }
 
 async function shaveCard(url) {
-  const david = await loadPicture('photos/beach-cutout.png');
+  const david = await loadPicture('photos/beach-cutout.webp');
   const rand = random(21), c = drawPaper(CARD_W, CARD_H, 2.4, PAPERS.red, rand), g = c.getContext('2d');
   const w = 560, x = CARD_W - w + 12, y = 70;
   g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30;
@@ -96,7 +96,7 @@ async function shaveCard(url) {
 }
 
 async function coffeeCard() {
-  const david = await loadPicture('photos/sip-cutout.png');
+  const david = await loadPicture('photos/sip-cutout.webp');
   const rand = random(8), c = drawPaper(CARD_W, CARD_H, 2.4, PAPERS.green, rand), g = c.getContext('2d');
   const w = 640, y = 80, k = w / 622;
   g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30;
@@ -167,7 +167,7 @@ saveButton?.addEventListener('click', async () => {
 
 if (keep) {
   if (isApple) saveButton.textContent = 'Save both to your photos';
-  makeCards(document.getElementById('giftcard').href).catch(error => {
+  makeCards(`https://app.squareup.com/gift/${code[1]}/view/${code[2]}`).catch(error => {
     console.error(error);
     saveNote.textContent = 'The cards did not load. Refresh the page to try again.';
   });

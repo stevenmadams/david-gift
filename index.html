@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="style.css">
-<script src="main.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="main.js?v=2" defer></script>
 </head>
 <body>
 <main>
@@ -108,9 +108,12 @@
       <img class="photo wide skald" src="photos/skald.jpg" width="2000" height="1186" alt="The front of SKALD Coffee, with its sign lit above the door">
       <canvas class="paper" aria-hidden="true"></canvas>
       <div class="appear sip" data-from="0.05" data-to="0.53">
-        <img src="photos/sip-cutout.png" width="995" height="1334" alt="David with eyes closed, savouring a small cup of coffee">
+        <img src="photos/sip-cutout.png" width="995" height="1334" alt="David wearing googly eyes, savouring a small cup of coffee">
         <!-- drawn in the photo's own coordinates, so the coffee always lands in the cup -->
         <svg viewBox="0 0 622 834" aria-hidden="true">
+          <!-- googly eyes: move them with translate(across down) -->
+          <g class="eye" transform="translate(299 194)"><circle class="white" r="25"/><g class="roll"><circle class="pupil" cx="11" r="12.5"/></g><path class="gloss" d="M-15-11Q-9-18 0-18"/></g>
+          <g class="eye" transform="translate(367 226)"><circle class="white" r="22"/><g class="roll late"><circle class="pupil" cx="9.5" r="11"/></g><path class="gloss" d="M-13-10Q-8-16 0-16"/></g>
           <g class="steam"><path d="M326 478q-9-13 0-26t0-26"/><path d="M366 480q9-13 0-26t0-26"/></g>
           <g class="stream">
             <path class="edge" pathLength="100" d="M424 398Q350 398 346 493"/>

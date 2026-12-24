@@ -140,13 +140,38 @@ body { background: var(--ink); color: var(--ink); -webkit-text-size-adjust: 100%
 .sip .coffee { stroke: #5b2c12; stroke-width: 12; }
 .sip .glint { stroke: #b8794a; stroke-width: 3; stroke-dasharray: 9 11; }
 .sip .steam path { stroke: #fff; stroke-width: 5; opacity: .6; }
+/* pupils rest looking down at the cup */
+.sip .white { fill: #fff; stroke: #000; stroke-width: 3.5; }
+.sip .gloss { stroke: #c9c9c9; stroke-width: 3.5; }
+.sip .roll { transform: rotate(80deg); }
 .sip .tilt { transform: rotate(-32deg); }
 @media (prefers-reduced-motion: no-preference) {
   .sip.on .tilt { animation: tip 1.3s .3s cubic-bezier(.3, 0, .2, 1) backwards; }
+  .sip.on .roll { animation: googly 4.2s linear infinite; }
+  .sip.on .roll.late { animation-name: googly-late; }
   .sip.on .edge, .sip.on .coffee { stroke-dasharray: 100 100; animation: pour .45s 1.4s ease-in backwards; }
   .sip.on .glint { animation: glint .4s linear infinite, show .2s 1.8s backwards; }
   .sip.on .steam path { animation: steam 2.2s 2.2s ease-out infinite backwards; }
   .sip.on .steam path + path { animation-delay: 3.2s; }
+}
+/* swings that die down, like a pupil settling at the bottom of a stick-on eye */
+@keyframes googly {
+  0%, 100% { transform: rotate(80deg); animation-timing-function: ease-in-out; }
+  10% { transform: rotate(-190deg); animation-timing-function: ease-in-out; }
+  20% { transform: rotate(170deg); animation-timing-function: ease-in-out; }
+  29% { transform: rotate(20deg); animation-timing-function: ease-in-out; }
+  37% { transform: rotate(120deg); animation-timing-function: ease-in-out; }
+  44% { transform: rotate(60deg); animation-timing-function: ease-in-out; }
+  50% { transform: rotate(80deg); }
+}
+@keyframes googly-late {
+  0%, 100% { transform: rotate(80deg); animation-timing-function: ease-in-out; }
+  12% { transform: rotate(330deg); animation-timing-function: ease-in-out; }
+  23% { transform: rotate(-20deg); animation-timing-function: ease-in-out; }
+  32% { transform: rotate(150deg); animation-timing-function: ease-in-out; }
+  41% { transform: rotate(45deg); animation-timing-function: ease-in-out; }
+  49% { transform: rotate(98deg); animation-timing-function: ease-in-out; }
+  55% { transform: rotate(80deg); }
 }
 @keyframes tip { 0% { transform: translate(260px, -40px) rotate(12deg); } 55% { transform: translate(0, 0) rotate(8deg); } }
 @keyframes pour { from { stroke-dashoffset: 100; } }

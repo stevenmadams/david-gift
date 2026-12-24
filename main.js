@@ -272,9 +272,11 @@ class Sheet {
 
 /* ---------- The gift card link ---------- */
 
-// David's link looks like  .../#CARD/view/CODE . Browsers never send the part
+// David's link looks like  .../#CARD/view/CODE/NUMBER/PIN/NUMBER/TOKEN .
+// First the head shave link, then the SKALD card, then the head shave card's own
+// number and the code the barber shop scans. Browsers never send the part
 // after # to the server, and it isn't in this code, so only he has it.
-const code = /^#([A-Z0-9]+)\/view\/([A-Za-z0-9_-]+)$/.exec(location.hash);
+const code = /^#([A-Z0-9]+)\/view\/([A-Za-z0-9_-]+)(?:\/(\d{16})\/(\d{4,8})(?:\/(\d{16})\/([0-9a-f]{32}))?)?$/.exec(location.hash);
 if (code) {
   const link = document.getElementById('giftcard');
   link.href = `https://app.squareup.com/gift/${code[1]}/view/${code[2]}`;
@@ -284,6 +286,15 @@ if (code) {
   document.querySelector('.keepsake').append(document.getElementById('rewrap'));
 } else {
   document.getElementById('keep').remove();
+}
+const spaced = number => number.match(/.{4}/g).join(' ');
+const skald = code?.[3] ? { number: spaced(code[3]), pin: code[4] } : null;
+const shave = code?.[5] ? { number: spaced(code[5]), scan: `https://app.squareup.com/gift/balance/${code[6]}` } : null;
+if (skald) {
+  document.getElementById('skaldnumber').textContent = skald.number;
+  document.getElementById('skaldpin').textContent = `PIN ${skald.pin}`;
+} else {
+  document.getElementById('skaldcard').remove();
 }
 
 /* ---------- Scrolling ---------- */

@@ -1,6 +1,6 @@
 // The last page: two gift card pictures David can save to his phone.
-// They are drawn here, on his own device, because the head shave one contains
-// his private link as a scannable code. Nothing is uploaded anywhere.
+// They are drawn here, on his own device, because they contain
+// his private gift card codes. Nothing is uploaded anywhere.
 
 const keep = document.getElementById('keep');
 const saveButton = document.getElementById('save');
@@ -81,18 +81,24 @@ async function shaveCard(url) {
   g.restore();
   scrap(g, -10, 810, CARD_W + 20, CARD_H, WHITE, rand, 't');
   words(g, 'Head shave', 64, 950, `92px ${DISPLAY}`);
-  words(g, 'To: David', 68, 1046, `80px ${HAND}`);
-  words(g, 'From: Steven', 68, 1118, `80px ${HAND}`);
-  words(g, 'Scan the code to open', 68, 1220, `36px ${DISPLAY}`);
-  words(g, 'your gift card.', 68, 1268, `36px ${DISPLAY}`);
-  scanCode(g, url, 676, 970, 340);
+  words(g, 'To: David   From: Steven', 68, 1040, `72px ${HAND}`);
+  if (shave) {
+    words(g, shave.number, 64, 1160, `45px ${DISPLAY}`);
+    words(g, 'Show this at the', 64, 1240, `36px ${DISPLAY}`);
+    words(g, 'barber shop.', 64, 1288, `36px ${DISPLAY}`);
+    scanCode(g, shave.scan, 745, 985, 315);
+  } else {
+    words(g, 'Scan the code to open', 68, 1180, `36px ${DISPLAY}`);
+    words(g, 'your gift card.', 68, 1228, `36px ${DISPLAY}`);
+    scanCode(g, url, 720, 970, 340);
+  }
   return c;
 }
 
 async function coffeeCard() {
   const david = await loadPicture('photos/sip-cutout.png');
   const rand = random(8), c = drawPaper(CARD_W, CARD_H, 2.4, PAPERS.green, rand), g = c.getContext('2d');
-  const w = 700, y = 120, k = w / 622;
+  const w = 640, y = 80, k = w / 622;
   g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30;
   g.drawImage(david, 0, y, w, w * david.height / david.width);
   g.restore();
@@ -103,10 +109,15 @@ async function coffeeCard() {
   words(g, 'Treat', 44, 106, `78px ${DISPLAY}`, '#fff');
   words(g, 'yo self', 44, 192, `78px ${DISPLAY}`, '#fff');
   g.restore();
-  scrap(g, -10, 920, CARD_W + 20, CARD_H, WHITE, rand, 't');
-  words(g, 'SKALD Coffee', 64, 1060, `92px ${DISPLAY}`);
-  words(g, 'To: David', 68, 1160, `80px ${HAND}`);
-  words(g, 'From: Steven', 68, 1232, `80px ${HAND}`);
+  scrap(g, -10, 850, CARD_W + 20, CARD_H, WHITE, rand, 't');
+  words(g, 'SKALD Coffee', 64, 985, `88px ${DISPLAY}`);
+  words(g, 'To: David   From: Steven', 68, 1066, `72px ${HAND}`);
+  if (skald) {
+    words(g, skald.number, 64, 1164, `48px ${DISPLAY}`);
+    words(g, `PIN ${skald.pin}`, 64, 1230, `48px ${DISPLAY}`);
+    words(g, 'Show this at the counter.', 64, 1300, `32px ${DISPLAY}`);
+    scanCode(g, skald.number.replaceAll(' ', ''), 766, 1036, 270);
+  }
   return c;
 }
 
@@ -152,7 +163,13 @@ saveButton?.addEventListener('click', async () => {
 });
 
 if (keep) {
-  if (isApple) saveNote.textContent = 'Tap Save Images on the next screen to put them in your photos.';
+  if (isApple) saveButton.textContent = 'Save both to your photos';
+  // Only iPhones can turn a saved picture into a Wallet pass
+  if (/iPhone/.test(navigator.userAgent)) {
+    const wallet = document.getElementById('wallet');
+    wallet.hidden = false;
+    wallet.addEventListener('click', () => document.getElementById('walletsteps').showModal());
+  }
   makeCards(document.getElementById('giftcard').href).catch(error => {
     console.error(error);
     saveNote.textContent = 'The cards did not load. Refresh the page to try again.';

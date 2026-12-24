@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="main.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="main.js?v=5" defer></script>
 <script src="qrcode.js" defer></script>
-<script src="cards.js?v=3" defer></script>
+<script src="cards.js?v=5" defer></script>
 </head>
 <body>
 <main>
@@ -105,11 +105,11 @@
   </section>
 
   <!-- 6. Gift two: SKALD -->
-  <section class="scene" style="--screens: 7" data-paper="stripe" data-tear="down" data-fill data-hold="0.52" data-rip="0.82">
+  <section class="scene" style="--screens: 8.4" data-paper="stripe" data-tear="down" data-fill data-hold="0.42" data-rip="0.66">
     <div class="stage">
       <img class="photo wide skald" src="photos/skald.jpg" width="2000" height="1186" alt="The front of SKALD Coffee, with its sign lit above the door">
       <canvas class="paper" aria-hidden="true"></canvas>
-      <div class="appear sip" data-from="0.05" data-to="0.53">
+      <div class="appear sip" data-from="0.04" data-to="0.43">
         <img src="photos/sip-cutout.png" width="995" height="1334" alt="David wearing googly eyes, savouring a small cup of coffee">
         <!-- drawn in the photo's own coordinates, so the coffee always lands in the cup -->
         <svg viewBox="0 0 622 834" aria-hidden="true">
@@ -132,7 +132,14 @@
           </g></g>
         </svg>
       </div>
-      <p class="caption middle long-text coffee-line" data-from="0" data-to="0.53">And to round off the gift is a giftcard to your favorite local coffee shop SKALD.</p>
+      <p class="caption middle long-text coffee-line" data-from="0" data-to="0.43">And to round off the gift is a giftcard to your favorite local coffee shop SKALD.</p>
+      <!-- The number and PIN are never stored here. They come from the part after # in David's own link. -->
+      <div class="appear card coffee-card" id="skaldcard" data-from="0.68">
+        <h2>SKALD Coffee</h2>
+        <p class="number" id="skaldnumber"></p>
+        <p class="number" id="skaldpin"></p>
+        <p>Show this at the counter.</p>
+      </div>
     </div>
   </section>
 
@@ -161,11 +168,24 @@
           <img id="card-2" alt="SKALD Coffee gift card" hidden>
         </div>
         <button type="button" id="save" disabled>Save both to your phone</button>
+        <button type="button" id="wallet" hidden>Add to Apple Wallet</button>
         <p id="savenote" role="status"></p>
       </div>
     </div>
   </section>
 
 </main>
+
+<dialog id="walletsteps" aria-labelledby="wallettitle">
+  <h2 id="wallettitle" tabindex="-1" autofocus>Add to Apple Wallet</h2>
+  <ol>
+    <li>Save both cards to your photos.</li>
+    <li>Open one in the Photos app and swipe up on it.</li>
+    <li>Tap Add Pass to Wallet.</li>
+    <li>Type in the card number, plus the PIN for SKALD.</li>
+  </ol>
+  <p>Do the same with the other card. Needs an iPhone 15 Pro or newer on the latest iOS. Otherwise, just show the pictures.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
 </body>
 </html>

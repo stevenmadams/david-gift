@@ -164,12 +164,6 @@ saveButton?.addEventListener('click', async () => {
 
 if (keep) {
   if (isApple) saveButton.textContent = 'Save both to your photos';
-  // Only iPhones can turn a saved picture into a Wallet pass
-  if (/iPhone/.test(navigator.userAgent)) {
-    const wallet = document.getElementById('wallet');
-    wallet.hidden = false;
-    wallet.addEventListener('click', () => document.getElementById('walletsteps').showModal());
-  }
   makeCards(document.getElementById('giftcard').href).catch(error => {
     console.error(error);
     saveNote.textContent = 'The cards did not load. Refresh the page to try again.';

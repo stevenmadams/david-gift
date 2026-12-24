@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
-<script src="main.js?v=5" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="main.js?v=6" defer></script>
 <script src="qrcode.js" defer></script>
-<script src="cards.js?v=5" defer></script>
+<script src="cards.js?v=6" defer></script>
 </head>
 <body>
 <main>
@@ -168,24 +168,11 @@
           <img id="card-2" alt="SKALD Coffee gift card" hidden>
         </div>
         <button type="button" id="save" disabled>Save both to your phone</button>
-        <button type="button" id="wallet" hidden>Add to Apple Wallet</button>
         <p id="savenote" role="status"></p>
       </div>
     </div>
   </section>
 
 </main>
-
-<dialog id="walletsteps" aria-labelledby="wallettitle">
-  <h2 id="wallettitle" tabindex="-1" autofocus>Add to Apple Wallet</h2>
-  <ol>
-    <li>Save both cards to your photos.</li>
-    <li>Open one in the Photos app and swipe up on it.</li>
-    <li>Tap Add Pass to Wallet.</li>
-    <li>Type in the card number, plus the PIN for SKALD.</li>
-  </ol>
-  <p>Do the same with the other card. Needs an iPhone 15 Pro or newer on the latest iOS. Otherwise, just show the pictures.</p>
-  <form method="dialog"><button>Got it</button></form>
-</dialog>
 </body>
 </html>
